@@ -1,0 +1,102 @@
+D:\github\devops_setB>docker compose up --build -d
+[+] Building 40.2s (11/11) FINISHED
+ => [internal] load local bake definitions                                               0.0s
+ => => reading from stdin 345B                                                           0.0s
+ => [internal] load build definition from Dockerfile                                     0.0s
+ => => transferring dockerfile: 437B                                                     0.0s 
+ => [internal] load metadata for docker.io/library/python:3.12-slim                     12.2s 
+ => [internal] load .dockerignore                                                        0.4s
+ => => transferring context: 151B                                                        0.0s 
+ => [1/4] FROM docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163e  26.0s
+ => => resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ea  0.2s 
+ => => sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d3940718 1.75kB / 1.75kB  0.0s 
+ => => sha256:d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c0 5.66kB / 5.66kB  0.0s
+ => => sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b8 29.84MB / 29.84MB  22.5s 
+ => => sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5 10.37kB / 10.37kB  0.0s 
+ => => sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4 1.29MB / 1.29MB  4.9s 
+ => => sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa9 12.12MB / 12.12MB  15.6s 
+ => => sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917 248B / 248B  5.5s
+ => => extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad8  2.0s 
+ => => extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0  0.2s
+ => => extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e417  0.8s
+ => => extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c49172  0.0s 
+ => [internal] load build context                                                        0.1s 
+ => => transferring context: 1.87kB                                                      0.0s 
+ => [2/4] WORKDIR /app                                                                   0.2s 
+ => [3/4] COPY app/ ./app/                                                               0.0s 
+ => [4/4] RUN useradd -m appuser && chown -R appuser /app                                0.4s 
+ => exporting to image                                                                   0.1s 
+ => => exporting layers                                                                  0.1s 
+ => => writing image sha256:1dafd6b48241e19c9deb08bb55db004b20415ca0ae9ac04e9f5f8502d43  0.0s 
+ => => naming to docker.io/library/devops_setb-app                                       0.0s 
+ => resolving provenance for metadata file                                               0.0s 
+[+] Running 2/3
+ ✔ app                              Built                                                0.0s 
+ ✔ Network devops_setb_default      Created                                              0.1s 
+ - Container appointment-slots-app  Starting                                             0.4s 
+Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint appointment-slots-app (e456c1f4d10d037bc1f4213ffe032553e442ac543ffe8f17a2ae58715996593f): Bind for 127.0.0.1:8080 failed: port is already allocate
+D:\github\devops_setB>docker compose ps
+NAME                    IMAGE             COMMAND                  SERVICE   CREATED         STATUS                        PORTS
+appointment-slots-app   devops_setb-app   "python -m app.server"   app       3 minutes ago   Up About a minute (healthy)   127.0.0.1:8080->8080/tcp
+
+D:\github\devops_setB>docker compose top
+SERVICE  #   UID   PID   PPID  C   STIME  TTY  TIME      CMD
+app      1   1000  6613  6591  0   10:05  ?    00:00:00  python -m app.server
+
+D:\github\devops_setB>curl -i http://127.0.0.1:8080/healthz
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Fri, 27 Nov 2026 10:07:02 GMT
+Content-Type: application/json
+Content-Length: 19
+
+{"status": "alive"}
+D:\github\devops_setB>curl -i http://127.0.0.1:8080/readyz
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Fri, 27 Nov 2026 10:07:08 GMT
+Content-Type: application/json
+Content-Length: 19
+
+{"status": "ready"}
+D:\github\devops_setB>curl -i "http://127.0.0.1:8080/api/slots?department=orthopedics"
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Fri, 27 Nov 2026 10:07:16 GMT
+Content-Type: application/json
+Content-Length: 41
+
+{"department": "orthopedics", "slots": 8}
+D:\github\devops_setB>curl -i http://127.0.0.1:8080/info
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Fri, 27 Nov 2026 10:07:29 GMT
+Content-Type: application/json
+Content-Length: 50
+
+{"app": "appointment-slots", "environment": "dev"}
+D:\github\devops_setB>docker compose logs
+appointment-slots-app  | 127.0.0.1 "GET /healthz HTTP/1.1" 200 -
+appointment-slots-app  | 127.0.0.1 "GET /healthz HTTP/1.1" 200 -
+appointment-slots-app  | 127.0.0.1 "GET /healthz HTTP/1.1" 200 -
+appointment-slots-app  | 127.0.0.1 "GET /healthz HTTP/1.1" 200 -
+appointment-slots-app  | 127.0.0.1 "GET /healthz HTTP/1.1" 200 -
+appointment-slots-app  | 127.0.0.1 "GET /healthz HTTP/1.1" 200 -
+appointment-slots-app  | 127.0.0.1 "GET /healthz HTTP/1.1" 200 -
+appointment-slots-app  | 127.0.0.1 "GET /healthz HTTP/1.1" 200 -
+appointment-slots-app  | 127.0.0.1 "GET /healthz HTTP/1.1" 200 -
+appointment-slots-app  | 172.22.0.1 "GET /healthz HTTP/1.1" 200 -
+appointment-slots-app  | 172.22.0.1 "GET /readyz HTTP/1.1" 200 -
+appointment-slots-app  | 127.0.0.1 "GET /healthz HTTP/1.1" 200 -
+appointment-slots-app  | 172.22.0.1 "GET /api/slots?department=orthopedics HTTP/1.1" 200 -
+appointment-slots-app  | 127.0.0.1 "GET /healthz HTTP/1.1" 200 -
+appointment-slots-app  | 172.22.0.1 "GET /info HTTP/1.1" 200 -
+appointment-slots-app  | 127.0.0.1 "GET /healthz HTTP/1.1" 200 -
+appointment-slots-app  | 127.0.0.1 "GET /healthz HTTP/1.1" 200 -
+
+D:\github\devops_setB>docker compose down
+[+] Running 2/2
+ ✔ Container appointment-slots-app  Removed                                             10.4s 
+ ✔ Network devops_setb_default      Removed                                              0.4s 
+
+D:\github\devops_setB>
