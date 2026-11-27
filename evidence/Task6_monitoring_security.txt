@@ -1,0 +1,11 @@
+1. HTTP 5xx METRICS AND ALERT THRESHOLD
+--------------------------------------------------------------------------------
+Log source: logs/access.log
+- Total Requests: 24
+- HTTP 5xx Error Count: 2 (both returning HTTP 503)
+- Calculated 5xx Error Rate: (2 / 24) * 100 = 8.33%
+Proposed Actionable Alert Rule:
+- Alert Name: AppointmentSlotsHigh5xxRate
+- Condition: Rate of HTTP 5xx responses > 5% over a 5-minute rolling window.
+- Severity: Warning (at > 5%), Critical / Pager (at > 10%).
+- Action: Notify on-call DevOps engineer and auto-inspect recent deployment rollouts.
