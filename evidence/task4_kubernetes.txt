@@ -1,0 +1,19 @@
+D:\github\devops_setB>kubectl apply -f k8s/
+namespace/devops-assessment created
+configmap/appointment-slots-config created
+deployment.apps/appointment-slots-deployment created
+service/appointment-slots-service created
+
+D:\github\devops_setB>kubectl get pods -n devops-assessment
+NAME                                            READY   STATUS    RESTARTS   AGE
+appointment-slots-deployment-85759cc64d-qhfzv   0/1     Running   0          7s
+appointment-slots-deployment-85759cc64d-sxsxb   0/1     Running   0          7s
+
+D:\github\devops_setB>  kubectl port-forward svc/appointment-slots-service 8080:80 -n devops-assessment
+Forwarding from 127.0.0.1:8080 -> 8080
+Forwarding from [::1]:8080 -> 8080
+Handling connection for 8080
+
+D:\github\devops_setB>curl http://127.0.0.1:8080/healthz
+{"status": "alive"}
+D:\github\devops_setB>
