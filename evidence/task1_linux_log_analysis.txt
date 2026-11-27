@@ -1,0 +1,13 @@
+kashish@KashishGandhi:/mnt/d/github/devops_setB$ chmod +x scripts/analyze_logs.sh
+kashish@KashishGandhi:/mnt/d/github/devops_setB$ ./scripts/analyze_logs.sh logs/access.log
+Total requests:
+24
+HTTP 4xx errors:
+4
+HTTP 5xx errors:
+2
+Top 3 common routes:
+      8 /healthz
+      6 /api/slots?department=orthopedics
+      5 /readyz
+kashish@KashishGandhi:/mnt/d/github/devops_setB$
